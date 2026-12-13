@@ -14,6 +14,8 @@ For a trailer script or a title revision, start with the [scriptwriter brief, ti
 
 Skip scene inspection and rendering for these edits. If the user takes visual review, perform technical verification only and say so.
 
+For README animations, choose a [titled excerpt](references/finish.md#make-a-silent-readme-loop) for a short story or a [gallery of clean loops](references/finish.md#make-a-readme-gallery) for several tasks.
+
 ## Direct a new cut
 
 1. Inspect the actual scene, episode logs, camera names, existing media and intended audience. Record requested limits, titles, credits, music permissions, runtime and aspect ratio. Treat a request for a plan as a stopping point before editing.

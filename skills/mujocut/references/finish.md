@@ -41,6 +41,12 @@ ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration
 
 Expect one GIF stream, 576 × 324, 149 frames and 14.9 s. For other films, preserve the source aspect ratio and choose excerpts that show the consequence of contact. Limit the selected duration and scale before generating the palette to keep memory use low.
 
+## Make a README gallery
+
+For a grid of small previews, use the clean master and put labels in the Markdown. Take times from that master. A retimed export with title cards runs on a different clock. Pick one recognizable action per loop, trim away adjacent dissolves and check the return from last frame to first. Never reverse a grasp to hide a cut.
+
+The [SpaceBench gallery recipe](https://github.com/BrikHMP18/spacebench/blob/main/docs/trailer.md#readme-gallery) uses six 320 × 180 loops at 12 fps, about 5 MiB combined. Link each preview to its full run and give it action-specific alt text. Decode every GIF and check the combined download size before publishing.
+
 ## Review and handoff
 
 - Look for black borders, frozen or duplicate frames, hard exposure jumps and obscured text. Check the decoded streams. A static shot can legitimately contain repeated frames.

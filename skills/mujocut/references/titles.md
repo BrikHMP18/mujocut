@@ -19,7 +19,7 @@ A 75 s SpaceBench cut used this structure. Adapt durations to the footage.
 | Playback | Purpose | Editorial choice |
 |---|---|---|
 | 0–5 s | Identity | Centre the name above the orbital formation. |
-| 5–23 s | Three mistakes | Reveal the consequence as the gripper touches or releases the object. Identify slow motion and use measured units. |
+| 5–23 s | Three mistakes | Reveal the consequence as the gripper touches or releases the object. Show “3.71 m/s²” on Mars. Document the slowed fall and its simulated duration in the accompanying notes. |
 | 23–25 s | Question | Fade to black. Reveal “Can robots master manipulation” and then “beyond Earth?” |
 | 25–27 s | Second card | Clear the question. Centre “We have six missions to test it.” and cut to the first demonstration. |
 | 27–67 s | Six successful demonstrations | Let the action explain the solution. Show the mission name once and keep it steady across robot changes. Leave arm names in the technical gallery. |
@@ -31,7 +31,7 @@ Example cues for the **full cut**. The shorter README loop has its own clock.
 |---:|---:|---|---|---|---|
 | 5.05 | 10.65 | In orbit, even the slightest touch | Setup | Top right | Approach |
 | 7.30 | 10.65 | can send a spacecraft tumbling. | Emphasis | Below setup | Contact |
-| 27.64 | 31.62 | Free-Drift Capture | Task | Lower left | Expert approach |
+| 27.64 | 31.62 | Free-Drift Capture | Task | Top right | Expert approach |
 
 ## Compose around the motion
 
@@ -48,6 +48,8 @@ Use one family and a few weights. These Space Grotesk settings are starting poin
 | Closing description | 48 | Medium |
 | Physical quantities | 42 | Regular |
 | Simulator support | 36 | Regular |
+
+When a subtitle disappears, recompose the remaining line. In the final SpaceBench edit, each mission title sits 96 px from the top and 100 px from the clearer side at 1920 × 1080. Check the widest title at full opacity and sample both sides of any camera change during the cue. Keep the same anchor through the transition.
 
 Start with 5% side margins, warm white `#FFFDFA` and a soft dark shadow. Keep the picture full bleed. Fade for 0.34–0.8 s and ease the text upward by about 12 px on entry. For normalized entry time `u`, use `y = target_y + 12 × (1 − u)²`. Let readable lines hold still. Leave some shots free of text.
 
