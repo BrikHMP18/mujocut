@@ -22,7 +22,7 @@ A 75 s SpaceBench cut used this structure. Adapt durations to the footage.
 | 5–23 s | Three mistakes | Reveal the consequence as the gripper touches or releases the object. Identify slow motion and use measured units. |
 | 23–25 s | Question | Fade to black. Reveal “Can robots master manipulation” and then “beyond Earth?” |
 | 25–27 s | Second card | Clear the question. Centre “We have six missions to test it.” and cut to the first demonstration. |
-| 27–67 s | Six successful demonstrations | Let the action explain the solution. Show the task once. Change just the robot label at an embodiment switch. |
+| 27–67 s | Six successful demonstrations | Let the action explain the solution. Show the mission name once and keep it steady across robot changes. Leave arm names in the technical gallery. |
 | 67–75 s | Closing | Echo the opening composition. Stagger the name, research purpose and verified simulator support over the last musical phrase. |
 
 Example cues for the **full cut**. The shorter README loop has its own clock.
@@ -32,7 +32,6 @@ Example cues for the **full cut**. The shorter README loop has its own clock.
 | 5.05 | 10.65 | In orbit, even the slightest touch | Setup | Top right | Approach |
 | 7.30 | 10.65 | can send a spacecraft tumbling. | Emphasis | Below setup | Contact |
 | 27.64 | 31.62 | Free-Drift Capture | Task | Lower left | Expert approach |
-| 27.84 | 31.62 | Franka FR3 | Robot | Below task | Arm in view |
 
 ## Compose around the motion
 
@@ -48,7 +47,7 @@ Use one family and a few weights. These Space Grotesk settings are starting poin
 | Mission | 58 | Medium |
 | Closing description | 48 | Medium |
 | Physical quantities | 42 | Regular |
-| Simulator support and robot name | 36 and 34 | Regular |
+| Simulator support | 36 | Regular |
 
 Start with 5% side margins, warm white `#FFFDFA` and a soft dark shadow. Keep the picture full bleed. Fade for 0.34–0.8 s and ease the text upward by about 12 px on entry. For normalized entry time `u`, use `y = target_y + 12 × (1 − u)²`. Let readable lines hold still. Leave some shots free of text.
 
