@@ -1,0 +1,21 @@
+<mujoco model="MuJoCut pendulum">
+  <option timestep="0.002"/>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="2048" offsamples="4"/>
+    <headlight ambient=".32 .32 .35" diffuse=".32 .31 .29"/>
+  </visual>
+  <worldbody>
+    <camera name="front" pos="0 -2.55 1.1" xyaxes="1 0 0 0 0.17 0.985" fovy="40"/>
+    <light pos="-1 -1 3" dir=".35 .3 -1" diffuse=".62 .60 .58"/>
+    <geom type="plane" size="4 4 .1" rgba=".27 .32 .38 1"/>
+    <geom type="box" pos="0 .75 1" size="3 .02 1.2" rgba=".49 .56 .62 1"/>
+    <geom type="box" pos="0 .42 .71" size=".05 .05 .71" rgba=".14 .19 .23 1"/>
+    <geom type="cylinder" fromto="0 -.06 1.35 0 .43 1.35" size=".056" rgba=".12 .18 .23 1"/>
+    <body pos="0 0 1.35">
+      <joint type="hinge" axis="0 1 0" damping=".08"/>
+      <geom type="capsule" fromto="0 0 0 .68 0 -.65" size=".025" rgba=".8 .85 .9 1" mass=".2"/>
+      <geom type="sphere" pos=".68 0 -.65" size=".115" mass=".9" rgba=".95 .34 .06 1"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MuJoCut"
+  short_description: "Direct, render and check MuJoCo robotics films"
+  default_prompt: "Use $mujocut to turn this MuJoCo replay into a clear, cinematic robotics demo."

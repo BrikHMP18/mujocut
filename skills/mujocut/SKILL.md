@@ -1,0 +1,28 @@
+---
+name: mujocut
+description: Direct, render, edit and verify cinematic videos of MuJoCo robotics simulations. Use for benchmark trailers, synchronized wrist and context camera views, replay-based demonstrations, and silent GIF previews. Preserve physical timing and distinguish measured runs from presentation effects.
+---
+
+# MuJoCut
+
+Start with what the viewer must see happen. Identify the object, the constraint, the moment of contact, and the evidence left after the hand moves away. Cut any repeated motion that contributes no new information.
+
+## Direct the cut
+
+1. Inspect the actual scene, episode logs, camera names, existing media and intended audience. Record requested limits, titles, credits, music permissions, runtime and aspect ratio. Treat a request for a plan as a stopping point before editing.
+2. Write a shot list in seconds and integer frames. Give each shot one job. Open with an intelligible wide shot, move toward an interaction, and let the final result occupy the frame. Include the release and withdrawal when they prove success. Use [direction notes](references/direction.md) for task choice, continuity, overlays and pacing.
+3. Review stills at approach, contact, release and after release. Check which arm appears on each side of the frame. Confirm contact against events or simulation state. Keep the reference controller, seeds, step size, geometry and scoring intact. If the workpiece shakes, inspect motion relative to the gripper at the physics rate before blaming the video. Report dynamics defects separately. Get approval for benchmark changes.
+4. Render clean shots and synchronized sensors. Use the project's verified replay adapter when available. For standalone MJCF and rigid pose tracks see [capture and replay](references/capture.md). Keep one state sample per source timestamp for every camera. Add titles, camera insets and audio later so edits do not require another rollout.
+5. Assemble to a separate file. Use [finishing and delivery](references/finish.md) for crossfades, audio sync, review and packaging. Check the encoded movie at playback size and frame by frame around the decisive actions. A valid container alone cannot demonstrate a successful task.
+
+## Tools shipped here
+
+Resolve paths relative to this skill folder. Python 3.11+, MuJoCo, NumPy, Pillow, FFmpeg with libx264, and ffprobe are sufficient. See [setup](references/capture.md#setup) when using a standalone copy.
+
+- `scripts/render.py` renders an MJCF scene or a time-indexed rigid pose cache. It never runs a project controller. Use a fresh output name.
+- `scripts/inspect_video.py` decodes the streams and makes a timestamped review sheet. Use named timestamps at contacts and cuts. Inspect the sheet visually.
+- Both helpers are small building blocks. The agent composes the edit, checks the result and records the exact recipe for the project.
+
+## Handoff
+
+Return the actual local movie, timestamps worth reviewing, tests run and any limitations. Keep rendered masters, personal music and private trajectories outside public source control. A request to render does not authorize publication. For a public example use an approved silent excerpt or explicitly cleared media. Keep a private rebuild kit separate from the reusable skill.
