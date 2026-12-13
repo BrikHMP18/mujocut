@@ -32,4 +32,4 @@ Resolve paths relative to this skill folder. Python 3.11+, MuJoCo, NumPy, Pillow
 
 ## Handoff
 
-Return the actual local movie, timestamps worth reviewing, tests run and any limitations. Keep rendered masters, personal music and private trajectories outside public source control. A request to render does not authorize publication. For a public example use an approved silent excerpt or explicitly cleared media. Keep a private rebuild kit separate from the reusable skill.
+Return the actual local movie, timestamps worth reviewing, tests run and any limitations. Keep rendered masters, personal music and private trajectories outside public source control. A request to render does not authorize publication. For a public example use an approved [silent README loop](references/finish.md#make-a-silent-readme-loop) or explicitly cleared media. Keep a private rebuild kit separate from the reusable skill.

@@ -28,7 +28,7 @@ Try this request with a clean master and a shot list.
 
 > Use MuJoCut with one scriptwriter subagent. Have the writer return timed lines and screen positions from the shot list. Keep the gripper and contact visible. Apply the titles to the clean master in one pass and keep the audio intact.
 
-See the [scriptwriter brief and overlay example](skills/mujocut/references/titles.md) for the SpaceBench timing, type sizes and FFmpeg command.
+See the [scriptwriter brief and overlay example](skills/mujocut/references/titles.md) for the SpaceBench timing and type sizes. The [GIF recipe](skills/mujocut/references/finish.md#make-a-silent-readme-loop) reproduces this excerpt from the finished film.
 
 ## Agent setup
 

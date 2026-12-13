@@ -22,10 +22,30 @@ python scripts/inspect_video.py master.mp4 frames.jpg --times 1 2 3
 
 Check the decoded AAC true peak for clipping. Compare video and audio durations, inspect first and last frames, and confirm audio continues through the last transition. The example measured about −16 LUFS integrated. Treat this as an example, not a delivery specification.
 
+## Make a silent README loop
+
+Take the approved, titled export so the loop shows the same text as the film. Use playback seconds from that export. The SpaceBench example pairs the failed approach at 1.10–10.70 s with the successful capture at 27.45–32.75 s. The two attempts are separate runs. Reset each clip's timestamps before joining them.
+
+Run from the folder containing the 75 s `overview.mp4`. Write a fresh candidate and keep the full video private.
+
+```sh
+ffmpeg -n -v error -threads 1 -ss 1.10 -t 9.60 -i overview.mp4 \
+  -threads 1 -ss 27.45 -t 5.30 -i overview.mp4 -filter_complex_threads 1 \
+  -filter_complex "[0:v]setpts=PTS-STARTPTS[v0];[1:v]setpts=PTS-STARTPTS[v1];\
+[v0][v1]concat=n=2:v=1:a=0,fps=10,scale=576:324:flags=lanczos,split[a][b];\
+[a]palettegen=max_colors=144:stats_mode=diff[p];\
+[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle[out]" \
+  -map '[out]' -an -loop 0 preview.gif
+ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration preview.gif
+```
+
+Expect one GIF stream, 576 × 324, 149 frames and 14.9 s. For other films, preserve the source aspect ratio and choose excerpts that show the consequence of contact. Limit the selected duration and scale before generating the palette to keep memory use low.
+
 ## Review and handoff
 
 - Look for black borders, frozen or duplicate frames, hard exposure jumps and obscured text. Check the decoded streams. A static shot can legitimately contain repeated frames.
 - Include the decisive contact, release and motion away from the workpiece on the review sheet. Look at the same interval from all three sensors. Do not certify physics or task success from a montage.
 - Save the frame list, camera IDs, pose cache schema and rates, model and code revisions, exact font, encoder flags, hashes of all input files and version information. Separate the shot renderer from the editor. Regenerate a candidate in a clean directory and verify it before replacing the master.
-- For a repository preview, choose a few complete gestures and a short finale. Render a silent GIF with a generated palette. Keep the full MP4, original music and raw poses private unless the owner authorizes release. Check the final file size and the actual loop.
+- Keep the clean master and the final export separately. Record how source times map to playback times. A short master can still drive a longer edit through retiming and title cards.
+- When cleanup is requested, verify the current export and its inputs first. Keep the cue sheet, required fonts, audio sources, pose tracks, event logs and rebuild commands. Remove only superseded drafts, disposable previews and caches. Prefer recoverable removal for older cuts.
 - If the user requests parallel work, assign separate owners for capture, edit, audio and verification. Agree on resolution, cadence, shot boundaries and directory ownership. Only one owner assembles and replaces the final output. Limit GPU concurrency.
