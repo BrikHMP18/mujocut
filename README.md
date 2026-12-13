@@ -46,3 +46,7 @@ Open `output/pendulum.mp4` and `output/sheet.jpg`. Expect a three-second silent 
 For a recorded rigid-body shot, add `--poses replay.npz` to the render command. Supply `time[N]` in seconds starting at zero and `qpos[N, model.nq]` in the model's joint order. The sample times must cover the last requested frame. Use your project's replay adapter for mocap, deformable geometry or runtime changes in visibility.
 
 [Directing and rendering workflow](skills/mujocut/SKILL.md) · [Installation and troubleshooting](docs/setup.md)
+
+## License
+
+The code, skill, XML example and documentation are available under the [MIT License](LICENSE). The license excludes [the DeployBench GIF](examples/deploybench.gif) and the soundtrack of the original film. The GIF is silent. No music is distributed with MuJoCut.

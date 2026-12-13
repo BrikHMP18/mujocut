@@ -1,5 +1,6 @@
 ---
 name: mujocut
+license: MIT
 description: Direct, render, edit and verify cinematic videos of MuJoCo robotics simulations. Use for benchmark trailers, synchronized wrist and context camera views, replay-based demonstrations, and silent GIF previews. Preserve physical timing and distinguish measured runs from presentation effects.
 ---
 
