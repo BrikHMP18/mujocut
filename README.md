@@ -18,6 +18,20 @@ In **Codex** invoke `$mujocut`. In **Claude Code** invoke `/mujocut`. Try this r
 
 > Make a 12-second demo from scene.xml and replay.npz. Start wide enough to see where the part goes. Cut to the wrist at contact, then hold the wide shot long enough to see the fingers withdraw. Show me three frames before the final encode.
 
+## Edit a finished cut
+
+![SpaceBench orbital approach, a missed intercept and a successful capture](examples/spacebench.gif)
+
+*Silent 14.9-second excerpt from [SpaceBench](https://github.com/BrikHMP18/spacebench). The first line sets up the approach. The next line appears as contact sends the vehicle spinning. The second attempt shows the expert matching its motion.*
+
+Try this request with a clean master and a shot list.
+
+> Use MuJoCut with one scriptwriter subagent. Have the writer return timed lines and screen positions from the shot list. Keep the gripper and contact visible. Apply the titles to the clean master in one pass and keep the audio intact.
+
+See the [scriptwriter brief and overlay example](skills/mujocut/references/titles.md) for the SpaceBench timing, type sizes and FFmpeg command.
+
+## Agent setup
+
 See [agent setup and parallel work](docs/setup.md#connect-an-agent) for CLI installation, manual setup, skill discovery, and a sample brief for subagents.
 
 ## Try it locally
@@ -49,4 +63,4 @@ For a recorded rigid-body shot, add `--poses replay.npz` to the render command. 
 
 ## License
 
-The code, skill, XML example and documentation are available under the [MIT License](LICENSE). The license excludes [the DeployBench GIF](examples/deploybench.gif) and the soundtrack of the original film. The GIF is silent. No music is distributed with MuJoCut.
+The code, skill, XML example and documentation are available under the [MIT License](LICENSE). The license excludes the [DeployBench GIF](examples/deploybench.gif), the [SpaceBench GIF](examples/spacebench.gif) and the original soundtracks. Both GIFs are silent. No music is distributed with MuJoCut.

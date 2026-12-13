@@ -116,6 +116,8 @@ For another project, use the [Skills CLI](https://github.com/vercel-labs/skills#
 
 ### Parallel production
 
+If the video is already cut, give one scriptwriter the [timed copy brief](../skills/mujocut/references/titles.md). The lead prepares the font and audio while the writer works, then overlays all lines in one encode. This path needs no simulation or GPU renderer.
+
 For a larger film, explicitly request [Codex subagents](https://developers.openai.com/codex/subagents) or [Claude Code subagents](https://code.claude.com/docs/en/sub-agents). A single agent is enough for the pendulum example. Give every worker the same skill path and replay identity, and give each one a distinct output directory.
 
 > Use MuJoCut to make a ten-second cut from the supplied episode. Delegate two tasks in parallel. Have one agent read the event log and save the contact, release and withdrawal times to output/events/. Have the second inspect the available cameras and render low-resolution candidate angles to output/views/. Keep physics and controller settings unchanged. Wait for both reports. As lead, select the angles that show release clearly, render the final cut yourself, and inspect the transitions. Save the frame ranges, camera names and checks under output/final/.

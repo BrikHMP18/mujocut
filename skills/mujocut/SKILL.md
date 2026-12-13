@@ -1,19 +1,25 @@
 ---
 name: mujocut
 license: MIT
-description: Direct, render, edit and verify cinematic videos of MuJoCo robotics simulations. Use for benchmark trailers, synchronized wrist and context camera views, replay-based demonstrations, and silent GIF previews. Preserve physical timing and distinguish measured runs from presentation effects.
+description: Direct, render, edit and verify cinematic videos of MuJoCo robotics simulations. Use for benchmark trailers, timed on-screen text over an existing cut, synchronized wrist and context camera views, replay-based demonstrations, and silent GIF previews. Preserve physical timing and distinguish measured runs from presentation effects.
 ---
 
 # MuJoCut
 
 Start with what the viewer must see happen. Identify the object, the constraint, the moment of contact, and the evidence left after the hand moves away. Cut any repeated motion that contributes no new information.
 
-## Direct the cut
+## When the footage already exists
+
+For a trailer script or a title revision, start with the [scriptwriter brief, timing and typography](references/titles.md). Reuse the clean master and the approved mix. When delegation is requested and available, have one scriptwriter subagent return a timed cue sheet while the lead prepares the overlay. Apply approved copy directly. Stop at the script for discussion requests. For audio alone, use [stream copy](references/finish.md#music).
+
+Skip scene inspection and rendering for these edits. If the user takes visual review, perform technical verification only and say so.
+
+## Direct a new cut
 
 1. Inspect the actual scene, episode logs, camera names, existing media and intended audience. Record requested limits, titles, credits, music permissions, runtime and aspect ratio. Treat a request for a plan as a stopping point before editing.
 2. Write a shot list in seconds and integer frames. Give each shot one job. Open with an intelligible wide shot, move toward an interaction, and let the final result occupy the frame. Include the release and withdrawal when they prove success. Use [direction notes](references/direction.md) for task choice, continuity, overlays and pacing.
 3. Review stills at approach, contact, release and after release. Check which arm appears on each side of the frame. Confirm contact against events or simulation state. Keep the reference controller, seeds, step size, geometry and scoring intact. If the workpiece shakes, inspect motion relative to the gripper at the physics rate before blaming the video. Report dynamics defects separately. Get approval for benchmark changes.
-4. Render clean shots and synchronized sensors. Use the project's verified replay adapter when available. For standalone MJCF and rigid pose tracks see [capture and replay](references/capture.md). Keep one state sample per source timestamp for every camera. Add titles, camera insets and audio later so edits do not require another rollout.
+4. Render clean shots and synchronized sensors. Use the project's verified replay adapter when available. For standalone MJCF and rigid pose tracks see [capture and replay](references/capture.md). Keep one state sample per source timestamp for every camera. Save a clean master. Add [timed titles](references/titles.md), camera insets and audio later so edits do not require another rollout.
 5. Assemble to a separate file. Use [finishing and delivery](references/finish.md) for crossfades, audio sync, review and packaging. Check the encoded movie at playback size and frame by frame around the decisive actions. A valid container alone cannot demonstrate a successful task.
 
 ## Tools shipped here

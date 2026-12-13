@@ -4,7 +4,7 @@
 
 Work in integer frames. The total is the sum of shot lengths minus the overlap at each cut. At 30 fps the eight shots in the example sum to 2,028 frames. Seven 24-frame overlaps leave 1,860 frames, or 62 seconds. Use a smooth easing curve such as u²(3−2u) for a camera settling into a close view. Apply it to normalized animation time. Leave robot motion on its own clock.
 
-Keep the image full bleed. Set titles over the picture with brief fades, restrained tracking and a local soft shadow or gradient. Avoid permanent black bands. Space Grotesk was used for the example. Retain the font license if distributing a font. Keep arm names readable and avoid repeating a task title for every angle. Verify solver claims against the project documentation, including experimental limitations.
+For text over an existing cut, use the [scriptwriter brief and title workflow](titles.md). Retain the font license if distributing a font. Verify solver claims against the project documentation, including experimental limitations.
 
 Pillow can draw anti-aliased text and masks over RGB frames. Feed RGB24 directly to FFmpeg at the declared frame rate, convert to BT.709 and encode H.264 with yuv420p. For large scenes keep the number of buffered frames bounded. Render blocks separately, log their durations and check encoder exit codes before reusing a clip. A missing MP4 moov atom often means a writer has not finished or was interrupted.
 
