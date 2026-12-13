@@ -20,7 +20,8 @@ A 75 s SpaceBench cut used this structure. Adapt durations to the footage.
 |---|---|---|
 | 0–5 s | Identity | Centre the name above the orbital formation. |
 | 5–23 s | Three mistakes | Reveal the consequence as the gripper touches or releases the object. Identify slow motion and use measured units. |
-| 23–27 s | Question | Fade to black. Reveal “Can robots master manipulation” and then “beyond Earth?” about half a second later. |
+| 23–25 s | Question | Fade to black. Reveal “Can robots master manipulation” and then “beyond Earth?” |
+| 25–27 s | Second card | Clear the question. Centre “We have six missions to test it.” and cut to the first demonstration. |
 | 27–67 s | Six successful demonstrations | Let the action explain the solution. Show the task once. Change just the robot label at an embodiment switch. |
 | 67–75 s | Closing | Echo the opening composition. Stagger the name, research purpose and verified simulator support over the last musical phrase. |
 
