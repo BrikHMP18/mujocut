@@ -1,10 +1,10 @@
 # MuJoCut
 
-An Agent Skill for making robotics videos from MuJoCo simulations and recorded trajectories. Choose a camera, keep contact and release in view, then check the edit against the replay.
+An Agent Skill for making robotics videos from MuJoCo simulations and recorded trajectories. Scout cameras, cut around recorded contacts and check the result against the replay.
 
 ![DeployBench industrial manipulation scenes rendered in MuJoCo](examples/deploybench.gif)
 
-*Silent excerpt from DeployBench. The skill includes a small renderer and a video inspection tool. The full production uses project-specific replays and editing.*
+*Silent excerpt from DeployBench. The [tabletop example](#automatic-pick-and-place-edit) below runs end to end with the bundled tools. The full production uses project-specific replays and editing.*
 
 ## Use it with an agent
 
@@ -17,6 +17,29 @@ npx skills add BrikHMP18/mujocut --skill mujocut --agent codex claude-code
 In **Codex** invoke `$mujocut`. In **Claude Code** invoke `/mujocut`. Try this request with a scene and trajectory you already have.
 
 > Make a 12-second demo from scene.xml and replay.npz. Start wide enough to see where the part goes. Cut to the wrist at contact, then hold the wide shot long enough to see the fingers withdraw. Show me three frames before the final encode.
+
+## Automatic pick-and-place edit
+
+This example uses a Cartesian gripper to pick up a block, move it to the green target and let go. The block is a free body. The controller drives the gripper and records the two finger contacts at every physics step.
+
+From the repository root, use the [local environment](#try-it-locally) and fresh output paths.
+
+```sh
+python examples/record_pick.py output/pick.npz
+python skills/mujocut/scripts/direct.py examples/pick.xml output/pick.npz output/preview \
+  --object block --fingers left right --preview-only
+```
+
+Open `output/preview/scout.jpg`. Check that the fingers stay visible around contact and the wide view shows the transfer. For the full edit, run
+
+```sh
+python skills/mujocut/scripts/direct.py examples/pick.xml output/pick.npz output/film \
+  --object block --fingers left right
+python skills/mujocut/scripts/inspect_video.py output/film/cut.mp4 output/review.jpg \
+  --times 0.94 0.97 1 1.5 2 2.94 3.2 3.5 3.8
+```
+
+The output includes a silent H.264 cut, preview sheet and `plan.json` with camera scores, source times and output frames. Two fingers touching an object mark a possible grasp. Check the lift, transfer and release against the recorded poses. To use your own episode, see the [event format and camera options](skills/mujocut/references/capture.md#automatic-cut).
 
 ## Edit a finished cut
 
@@ -61,6 +84,10 @@ For a recorded rigid-body shot, add `--poses replay.npz` to the render command. 
 
 [Directing and rendering workflow](skills/mujocut/SKILL.md) · [Installation and troubleshooting](docs/setup.md)
 
+## Tests
+
+Run `python -m unittest discover -s tests -v` in the rendering environment. The suite simulates the pick, checks contact handling and camera selection, decodes the edit and compares review images with the source frames. It also covers irregular frame timing, audio, partial trajectories and float32 clocks.
+
 ## License
 
-The code, skill, XML example and documentation are available under the [MIT License](LICENSE). The license excludes the [DeployBench GIF](examples/deploybench.gif), the [SpaceBench GIF](examples/spacebench.gif) and the original soundtracks. Both GIFs are silent. No music is distributed with MuJoCut.
+The code, skill, XML examples and documentation are available under the [MIT License](LICENSE). The license excludes the [DeployBench GIF](examples/deploybench.gif), the [SpaceBench GIF](examples/spacebench.gif) and the original soundtracks. Both GIFs are silent. No music is distributed with MuJoCut.

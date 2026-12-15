@@ -1,0 +1,44 @@
+<mujoco model="MuJoCut tabletop transfer">
+  <option timestep=".002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <visual>
+    <headlight ambient=".36 .36 .4" diffuse=".4 .39 .37"/>
+    <quality shadowsize="2048"/>
+  </visual>
+  <default>
+    <joint type="slide" damping="14"/>
+    <geom type="box" friction="1.3 .005 .001" solref=".005 1" rgba=".13 .19 .25 1"/>
+  </default>
+  <worldbody>
+    <light pos="-.3 -.4 .8" dir=".3 .4 -1" diffuse=".75 .74 .7"/>
+    <camera name="wide" pos="0 -.57 .32" xyaxes="1 0 0 0 .4 .9165" fovy="32"/>
+    <camera name="side" pos=".6 0 .1" xyaxes="0 1 0 0 0 1" fovy="32"/>
+    <geom type="plane" size="1 1 .05" rgba=".55 .61 .65 1"/>
+    <geom pos="0 .35 .2" size=".8 .02 .24" rgba=".37 .46 .53 1"/>
+    <geom pos=".11 0 -.0008" size=".065 .065 .001" rgba=".12 .37 .37 1" contype="0" conaffinity="0"/>
+    <body name="carriage" pos="-.11 0 .21">
+      <joint name="travel" axis="1 0 0" damping="90"/>
+      <joint name="lift" axis="0 0 1" damping="90"/>
+      <geom size=".073 .028 .021" mass=".3"/>
+      <geom size=".025 .022 .16" pos="0 0 .18" rgba=".68 .73 .77 1" mass=".1"/>
+      <camera name="tracking" pos="0 -.34 .015" xyaxes="1 0 0 0 .23 .9732" fovy="30"/>
+      <body name="left" pos="-.061 0 -.064">
+        <joint name="jaw_l" axis="1 0 0"/>
+        <geom name="pad_l" size=".009 .02 .043" mass=".06"/>
+      </body>
+      <body name="right" pos=".061 0 -.064">
+        <joint name="jaw_r" axis="-1 0 0"/>
+        <geom name="pad_r" size=".009 .02 .043" mass=".06"/>
+      </body>
+    </body>
+    <body name="block" pos="-.11 0 .026">
+      <freejoint/>
+      <geom name="part" size=".025 .025 .025" mass=".07" rgba=".97 .31 .045 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="travel" kp="5500"/>
+    <position joint="lift" kp="5500"/>
+    <position joint="jaw_l" kp="750"/>
+    <position joint="jaw_r" kp="750"/>
+  </actuator>
+</mujoco>
